@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-navy" style="background-image: radial-gradient(circle at center, rgba(124, 92, 255, 0.1) 0%, transparent 70%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="glass-card p-5" data-aos="fade-up">
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-dark-purple rounded-circle mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-shield-lock text-accent fs-3"></i>
+                        </div>
+                        <h3 class="text-white fw-bold">Admin Panel</h3>
+                        <p class="text-muted-text small">Sign in to manage portfolio</p>
+                    </div>
+
+                    <form asp-controller="Admin" asp-action="Login" method="post">
+                        @if (TempData["Error"] != null)
+                        {
+                            <div class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger py-2 small mb-4 rounded-3 text-center">
+                                @TempData["Error"]
+                            </div>
+                        }
+
+                        <div class="form-group mb-3">
+                            <label class="text-muted-text small mb-1 ms-1">Username</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary rounded-pill px-4 py-2 shadow-none" name="username" placeholder="Enter username" required />
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="text-muted-text small mb-1 ms-1">Password</label>
+                            <input type="password" class="form-control bg-dark text-white border-secondary rounded-pill px-4 py-2 shadow-none" name="password" placeholder="Enter password" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow w-100 rounded-pill py-2 fw-bold">
+                            Access Dashboard
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="text-muted-text text-decoration-none small hover-white">
+                            <i class="bi bi-arrow-left me-1"></i> Back to website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

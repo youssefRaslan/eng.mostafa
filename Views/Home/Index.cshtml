@@ -1,0 +1,345 @@
+@model mostafa.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = Model.Profile.Name + " - " + Model.Profile.Title;
+}
+
+<div id="hero-section" class="min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+    <!-- Abstract Steel Animation Container Native to Hero (Foreground Details) -->
+    <div id="hero-steel-bg-container" class="position-absolute w-100 h-100" style="z-index: 0; opacity: 0.3; pointer-events: none;"></div>
+
+    <!-- Floating Gradient Lights Container -->
+    <div class="glow-orb" style="top: 20%; left: 10%;"></div>
+    <div class="glow-orb" style="bottom: 10%; right: 20%; width: 400px; height: 400px; opacity: 0.4"></div>
+    <div class="glow-orb purple-orb" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2"></div>
+
+    <!-- Blueprint drawings overlay -->
+    <div class="blueprint-overlay"></div>
+
+    <div class="container position-relative z-1 pt-5">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7 text-center text-lg-start mb-5 mb-lg-0" data-aos="fade-up">
+                <h1 class="display-3 fw-bold text-white mb-2">Hi, I'm <span class="text-accent gradient-text">@(string.IsNullOrEmpty(Model.Profile.Name) ? "Mostafa" : Model.Profile.Name)</span></h1>
+
+                <h2 class="h3 fw-light text-muted-text mb-4 typing-container" data-job-title="@(string.IsNullOrEmpty(Model.Profile.Title) ? "Steel Structure Engineer" : Model.Profile.Title)">
+                    <span class="typing-text"></span><span class="cursor">&nbsp;</span>
+                </h2>
+
+                <p class="lead mb-5 max-w-2xl text-muted-text pe-lg-5">
+                    @Model.Profile.AboutDescription
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start user-select-none">
+                    <a href="#projects" class="btn btn-primary btn-glow px-4 py-2 rounded-pill d-flex align-items-center gap-2">
+                        <i class="bi bi-folder2-open"></i> View Projects
+                    </a>
+                    @if (!string.IsNullOrEmpty(Model.Profile.CvFile))
+                    {
+                        <a href="@Model.Profile.CvFile" target="_blank" class="btn btn-outline-light rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+                            <i class="bi bi-download"></i> Download CV
+                        </a>
+                    }
+                </div>
+
+                <div class="d-flex gap-3 mt-5 justify-content-center justify-content-lg-start social-icons">
+
+                    <a href="@Model.Profile.LinkedinUrl" target="_blank" class="social-icon"><i class="bi bi-linkedin"></i></a>
+
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="col-lg-5 text-center position-relative" data-aos="zoom-in" data-aos-delay="200">
+                <div class="profile-img-container">
+                    <div class="profile-glow"></div>
+                    <img src="@Model.Profile.ProfileImage" alt="Profile" class="img-fluid rounded-circle profile-img" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section id="about" class="py-5 section-dark">
+    <div class="container my-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">About Me</h2>
+            <div class="title-underline mx-auto"></div>
+        </div>
+
+        <div class="glass-card p-4 p-md-5 mx-auto" style="max-width: 900px;" data-aos="fade-up">
+            <div class="row gx-5">
+                <div class="col-md-7 mb-4 mb-md-0">
+                    <h3 class="h4 text-white mb-2">@Model.Profile.Name</h3>
+                    <p class="text-muted-text small mb-4">@Model.Profile.Title</p>
+
+                    <p class="text-white-50 lh-lg">
+                        @Model.Profile.AboutDescription
+                    </p>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="d-flex flex-column gap-3 contact-info">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-geo-alt text-accent fs-5"></i>
+                            <span class="text-muted-text">Egypt</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-envelope text-accent fs-5"></i>
+                            <span class="text-muted-text">@Model.Profile.Email</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Counters -->
+            <div class="row text-center mt-5 pt-4 border-top border-secondary">
+                <div class="col-6 col-md-3 mb-4 mb-md-0 counter-item">
+                    <h3 class="display-5 fw-bold text-accent mb-1 counter-value" data-target="@Model.Projects.Count()">0</h3>
+                    <p class="text-muted-text small">Projects</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4 mb-md-0 counter-item">
+                    <h3 class="display-5 fw-bold text-accent mb-1 counter-value" data-target="@Model.Skills.Count()">0</h3>
+                    <p class="text-muted-text small">Skills</p>
+                </div>
+                @* <div class="col-6 col-md-3 counter-item">
+                     <h3 class="display-5 fw-bold text-accent mb-1 counter-value" data-target="3">0</h3>
+                     <p class="text-muted-text small">Certificates</p>
+                 </div> *@
+                <div class="col-6 col-md-3 counter-item">
+                    <h3 class="display-5 fw-bold text-accent mb-1 counter-value" data-target="@Model.Profile.YearsExperience">0</h3>
+                    <p class="text-muted-text small">Years Exp.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES SECTION ==================== -->
+<section id="services" class="py-5 bg-navy border-top border-secondary border-opacity-10">
+    <div class="container my-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Services</h2>
+            <div class="title-underline mx-auto"></div>
+            <p class="text-muted-text mt-3">What I can do for you</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Service Card 1 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card glass-card h-100 p-4 text-center hover-glow">
+                    <div class="icon-box mb-4 mx-auto">
+                        <i class="bi bi-building text-accent fs-1"></i>
+                    </div>
+                    <h4 class="text-white mb-3">Steel Structure Design</h4>
+                    <p class="text-muted-text small mb-0">Complete detailed engineering designs for all kinds of industrial and commercial steel frameworks.</p>
+                </div>
+            </div>
+            <!-- Service Card 2 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card glass-card h-100 p-4 text-center hover-glow">
+                    <div class="icon-box mb-4 mx-auto">
+                        <i class="bi bi-bar-chart-steps text-accent fs-1"></i>
+                    </div>
+                    <h4 class="text-white mb-3">Structural Analysis</h4>
+                    <p class="text-muted-text small mb-0">Rigorous load, wind, and seismic response analysis using standard tools like ETABS or SAP2000.</p>
+                </div>
+            </div>
+            <!-- Service Card 3 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card glass-card h-100 p-4 text-center hover-glow">
+                    <div class="icon-box mb-4 mx-auto">
+                        <i class="bi bi-tools text-accent fs-1"></i>
+                    </div>
+                    <h4 class="text-white mb-3">Shop Drawings</h4>
+                    <p class="text-muted-text small mb-0">Precise fabrication drawings ensuring seamless on-point communication between design and manufacturing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROJECTS SECTION ==================== -->
+<section id="projects" class="py-5 section-dark">
+    <div class="container my-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="title-underline mx-auto"></div>
+            <p class="text-muted-text mt-3">Check out my recent work</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5" data-aos="fade-in">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="industrial">Industrial</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="residential">Residential</button>
+        </div>
+
+        <div class="row g-4 project-container">
+            @if (Model.Projects != null)
+            {
+                int delayCounter = 100;
+                foreach (var project in Model.Projects)
+                {
+                    <div class="col-md-6 col-lg-4 project-item" data-category="@project.Category.ToLower()" data-aos="zoom-in" data-aos-delay="@delayCounter">
+                        <div class="glass-card p-3 rounded-4 overflow-hidden h-100 project-card">
+                            <div class="project-img-wrapper rounded-3 mb-3 overflow-hidden position-relative">
+                                @if (string.IsNullOrEmpty(project.ImageUrl))
+                                {
+                                    <img src="https://via.placeholder.com/600x400/11182d/7c5cff?text=No+Image" alt="@project.Title" class="img-fluid w-100 project-img">
+                                }
+                                else
+                                {
+                                    <img src="@project.ImageUrl" alt="@project.Title" class="img-fluid w-100 project-img">
+                                }
+                                <div class="project-overlay d-flex align-items-center justify-content-center">
+                                    <a href="#" class="btn btn-primary rounded-pill px-4">View Details</a>
+                                </div>
+                            </div>
+                            <span class="badge bg-purple-subtle text-accent mb-2">@project.Category</span>
+                            <h4 class="text-white fs-5 mb-2">@project.Title</h4>
+                            <p class="text-muted-text small line-clamp-2">Built with: @project.Technologies</p>
+                        </div>
+                    </div>
+                    delayCounter += 100;
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+                    <p class="text-muted-text">No projects available yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section id="skills" class="py-5 bg-navy border-top border-secondary border-opacity-10">
+    <div class="container my-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Core Skills</h2>
+            <div class="title-underline mx-auto"></div>
+        </div>
+
+        <div class="row justify-content-center max-w-4xl mx-auto">
+            @{
+                var skillsList = Model.Skills.ToList();
+                int mid = (skillsList.Count + 1) / 2;
+                var col1 = skillsList.Take(mid).ToList();
+                var col2 = skillsList.Skip(mid).ToList();
+                int delay = 100;
+            }
+
+            <div class="col-md-6 pe-md-4">
+                @foreach (var skill in col1)
+                {
+                    <div class="mb-4" data-aos="fade-right" data-aos-delay="@delay">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-white pe-3">@skill.Name</span>
+                            <span class="text-accent fw-bold">@skill.Proficiency%</span>
+                        </div>
+                        <div class="progress custom-progress bg-dark-purple">
+                            <div class="progress-bar custom-progress-bar" role="progressbar" style="width: @skill.Proficiency%" aria-valuenow="@skill.Proficiency" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    delay += 100;
+                }
+            </div>
+
+            <div class="col-md-6 ps-md-4">
+                @foreach (var skill in col2)
+                {
+                    <div class="mb-4" data-aos="fade-left" data-aos-delay="@delay">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-white pe-3">@skill.Name</span>
+                            <span class="text-accent fw-bold">@skill.Proficiency%</span>
+                        </div>
+                        <div class="progress custom-progress bg-dark-purple">
+                            <div class="progress-bar custom-progress-bar" role="progressbar" style="width: @skill.Proficiency%" aria-valuenow="@skill.Proficiency" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    delay += 100;
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Hero Section Typing Effect
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.querySelector(".typing-container");
+            const textToType = container ? container.getAttribute("data-job-title") : "Steel Structure Engineer";
+            const typedTextElement = document.querySelector(".typing-text");
+            let index = 0;
+
+            function typeWriter() {
+                if(typedTextElement) {
+                   if (index < textToType.length) {
+                       typedTextElement.textContent += textToType.charAt(index);
+                       index++;
+                       setTimeout(typeWriter, 100);
+                   }
+                }
+            }
+            setTimeout(typeWriter, 500);
+
+            // Trigger CountUp Animation on scroll
+            const counters = document.querySelectorAll(".counter-value");
+            let options = {
+                threshold: 0.5
+            };
+            let observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        let count = 0;
+                        const updateCount = () => {
+                            const increment = target / 40;
+                            if(count < target) {
+                                count += increment;
+                                entry.target.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 40);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, options);
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+
+            // Filter Projects
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const projectItems = document.querySelectorAll(".project-item");
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    const filterValue = btn.getAttribute("data-filter");
+
+                    projectItems.forEach(item => {
+                        if(filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = "block";
+                            setTimeout(() => { item.style.opacity = "1"; }, 50);
+                        } else {
+                            item.style.opacity = "0";
+                            setTimeout(() => { item.style.display = "none"; }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="~/js/steel-bg.js"></script>
+}
